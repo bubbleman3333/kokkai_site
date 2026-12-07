@@ -46,6 +46,7 @@
 | `/committee/<slug>/` `/committee/` | 委員会ごとの開催日一覧、委員会の一覧 |
 | `/monthly/<YYYY-MM>/` `/monthly/` | 月ごとのまとめ |
 | `/search/` | 院・会議名・月・発言者・キーワードで絞り込む（`search.json` を JS で読む） |
+| `/feedback/` | ご意見箱（`config/site.json` の `feedback_api` を設定したときだけ。noindex）。フッターと右の欄から `?from=<見ていたページ>` 付きで開く。送った内容は公開せず、ダッシュボード（site_stats）で読む。`static/feedback.js` は両サイトで同じ中身 |
 | `/feed.xml` `/sitemap.xml` `/robots.txt` `/404.html` `/about/` `/privacy/` | RSS・サイトマップなど |
 
 全ページに canonical・OGP・構造化データ（WebSite/SearchAction、Event、ProfilePage、CollectionPage、BreadcrumbList）を出す。

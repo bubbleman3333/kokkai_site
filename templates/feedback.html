@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs %}
+{% block title %}{{ title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block content %}
+{{ crumbs([('ホーム', url()), (title, None)]) }}
+<h1>{{ title }}</h1>
+<p class="lead">{{ site.name }}をもっと使いやすくするために、ご意見を募集しています。
+  見にくい所、あったらうれしい機能や情報、集計の間違いなど、ひとことで構いません。</p>
+
+<form id="feedback" class="fb-form" data-api="{{ site.feedback_api }}" data-root="{{ url() }}" data-site="kokkai" hidden>
+  <fieldset class="fb-topics">
+    <legend>どんなことについてですか</legend>
+    <label><input type="radio" name="topic" value="layout" checked> 見やすさ・ページの構成</label>
+    <label><input type="radio" name="topic" value="feature"> ほしい機能・情報</label>
+    <label><input type="radio" name="topic" value="bug"> 不具合・集計の間違い</label>
+    <label><input type="radio" name="topic" value="other"> その他</label>
+  </fieldset>
+  <p class="fb-page" hidden><label><input type="checkbox" name="with_page" checked> このページについての意見として送る:</label> <a href="#"></a></p>
+  <label class="fb-text">ご意見
+    <textarea name="body" rows="7" maxlength="1200" required
+      placeholder="例: スマホだと発言者の表が見にくい／議員ごとに政党でも絞り込めるとうれしい"></textarea>
+  </label>
+  <div class="fb-trap" aria-hidden="true"><label>空欄のまま<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="fb-actions">
+    <button type="submit" class="button">送る</button>
+    <span class="fb-count small"></span>
+    <span class="fb-msg small" role="status"></span>
+  </div>
+  <p class="small">送っていただいた内容は<strong>公開しません</strong>。返信はできませんが、すべて目を通します。
+    お名前・メールアドレスなどの連絡先は書かないでください。詳しくは<a href="{{ url('privacy/') }}">プライバシーポリシー</a>。</p>
+</form>
+<p class="fb-off small">ご意見の送信には JavaScript を有効にしてください。</p>
+<script src="{{ url('static/feedback.js') }}" defer></script>
+{% endblock %}

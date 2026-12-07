@@ -75,6 +75,13 @@
       {% for mk, n in month_index %}<li><a href="{{ url('monthly/' ~ mk ~ '/') }}">{{ mk|month }}</a><span class="meta">{{ n }} 会議</span></li>{% endfor %}
       </ul>
     </section>
+    {% if site.feedback_api and not canonical.endswith('/feedback/') %}
+    <section class="box fb-side">
+      <h2>ご意見をお寄せください</h2>
+      <p>見にくい所・ほしい機能など、ひとことでも。公開はしません。</p>
+      <a class="more" href="{{ url('feedback/') }}?from={{ canonical[url()|length - 1:]|urlencode }}">ご意見・ご要望を送る</a>
+    </section>
+    {% endif %}
   </aside>
 </div>
 <footer class="site-footer">
@@ -82,7 +89,7 @@
     <p>出典: <a href="https://kokkai.ndl.go.jp/" rel="noopener" target="_blank">国会会議録検索システム</a>（国立国会図書館）の公開 API。
       このサイトは会議録を機械的に整理したもので、発言の全文は国会会議録検索システムでご確認ください。
       掲載は直近 1 年分、会議 {{ stats.meetings }} 件・開催日 {{ stats.days }} 日・発言者 {{ stats.speakers }} 人{% if stats.latest %}（最新の会議は {{ stats.latest|day }}）{% endif %}。</p>
-    <p><a href="{{ url('about/') }}">このサイトについて</a> ・ <a href="{{ url('privacy/') }}">プライバシーポリシー</a> ・ <a href="{{ url('feed.xml') }}">RSS</a> ・ <a href="{{ url('search/') }}">検索</a></p>
+    <p><a href="{{ url('about/') }}">このサイトについて</a> ・ <a href="{{ url('privacy/') }}">プライバシーポリシー</a> ・ {% if site.feedback_api and not canonical.endswith('/feedback/') %}<a href="{{ url('feedback/') }}?from={{ canonical[url()|length - 1:]|urlencode }}">ご意見・ご要望</a> ・ {% endif %}<a href="{{ url('feed.xml') }}">RSS</a> ・ <a href="{{ url('search/') }}">検索</a></p>
     <p>© {{ now.year }} {{ site.name }}</p>
   </div>
 </footer>

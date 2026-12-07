@@ -93,3 +93,16 @@ def test_rank_speakers_and_merge_words(tmp_path):
     rows = rank_speakers(meetings, 5)
     assert rows[0][0] == "坂本哲志" and rows[0][2] == 6  # 3 会議 × 2 回
     assert dict(merge_words(meetings))["物価"] == 9  # 1 会議 3 回 × 3 会議
+
+
+def test_feedback_page_and_links(tmp_path):
+    out, _ = build(tmp_path)
+    page = (out / "feedback/index.html").read_text(encoding="utf-8")
+    assert 'id="feedback"' in page and 'data-site="kokkai"' in page
+    assert 'data-root="https://example.com/site/"' in page
+    assert '<meta name="robots" content="noindex">' in page             # 検索には出さない
+    assert "feedback/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+    meeting = (out / "m/122105261X00820260309/index.html").read_text(encoding="utf-8")
+    # フッターとサイドバーから、見ていたページを添えて開く
+    assert meeting.count('href="https://example.com/site/feedback/?from=/m/122105261X00820260309/"') == 2
+    assert "feedback/?from=" not in page                                # 自分へのリンクは出さない

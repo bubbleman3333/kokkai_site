@@ -312,6 +312,10 @@ class Builder:
                     description="国会ウォッチは、国会会議録検索システム（国立国会図書館）の公開 API を使って、国会の会議録を毎日自動でまとめている個人サイトです。")
         self.render("privacy.html", "privacy/index.html", title="プライバシーポリシー",
                     description="国会ウォッチのプライバシーポリシーです。")
+        if self.site.get("feedback_api"):
+            # ご意見箱。中身の薄いページなので検索には出さない
+            self.render("feedback.html", "feedback/index.html", noindex=True, title="ご意見・ご要望",
+                        description=f"{self.site['name']}へのご意見・ご要望をお寄せください。")
         self.write("404.html", self.env.get_template("404.html").render(canonical=self.url("404.html"), noindex=True))
 
         # ---- 機械向け ----

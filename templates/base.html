@@ -32,6 +32,7 @@
       <a href="{{ url('speaker/') }}">議員</a>
       <a href="{{ url('monthly/') }}">月ごと</a>
       <a href="{{ url('search/') }}">検索</a>
+      {% if site.feedback_api and not canonical.endswith('/feedback/') %}<a href="{{ url('feedback/') }}?from={{ canonical[url()|length - 1:]|urlencode }}">ご意見</a>{% endif %}
     </nav>
     <form class="search-form" action="{{ url('search/') }}" method="get" role="search">
       <input type="search" name="q" placeholder="議員名・会議名・キーワード" aria-label="検索">

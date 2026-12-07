@@ -104,5 +104,5 @@ def test_feedback_page_and_links(tmp_path):
     assert "feedback/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
     meeting = (out / "m/122105261X00820260309/index.html").read_text(encoding="utf-8")
     # フッターとサイドバーから、見ていたページを添えて開く
-    assert meeting.count('href="https://example.com/site/feedback/?from=/m/122105261X00820260309/"') == 2
+    assert meeting.count('href="https://example.com/site/feedback/?from=/m/122105261X00820260309/"') == 3
     assert "feedback/?from=" not in page                                # 自分へのリンクは出さない
